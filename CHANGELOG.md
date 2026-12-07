@@ -2,6 +2,65 @@
 
 All notable changes to the LaunchDarkly PHP SDK will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org).
 
+## [6.14.0](https://github.com/zigzagdev/php-server-sdk/compare/6.13.2...6.14.0) (2026-12-07)
+
+
+### Features
+
+* add hooks support ([#240](https://github.com/zigzagdev/php-server-sdk/issues/240)) ([77a644d](https://github.com/zigzagdev/php-server-sdk/commit/77a644de60421f44077d51023bbc0ba29c631d91))
+* Add http_proxy option to route SDK requests through a web proxy ([#270](https://github.com/zigzagdev/php-server-sdk/issues/270)) ([fa5b955](https://github.com/zigzagdev/php-server-sdk/commit/fa5b955546edc70de2b5a4d848030b67d8f7a20e))
+* Add payload_temp_dir option to send large event payloads via a file ([#268](https://github.com/zigzagdev/php-server-sdk/issues/268)) ([5c7298a](https://github.com/zigzagdev/php-server-sdk/commit/5c7298a0dd9398ecad3a76c6f559b8a4aa9f9663))
+* Add support for big segments ([#213](https://github.com/zigzagdev/php-server-sdk/issues/213)) ([bd6c50c](https://github.com/zigzagdev/php-server-sdk/commit/bd6c50c427e7bbb78171d00a6c1d337792822264))
+* Add support for client-side prerequisite events ([#210](https://github.com/zigzagdev/php-server-sdk/issues/210)) ([a940b34](https://github.com/zigzagdev/php-server-sdk/commit/a940b342352c88ad899ef867b2e3093eb6374666))
+* Add wrapper_name and wrapper_version configuration options ([#207](https://github.com/zigzagdev/php-server-sdk/issues/207)) ([9deddf0](https://github.com/zigzagdev/php-server-sdk/commit/9deddf08ebf2a0e55f5e214375de0667ecb2955c))
+* Allow providing PSR-6 cache for feature requesters ([#235](https://github.com/zigzagdev/php-server-sdk/issues/235)) ([2328808](https://github.com/zigzagdev/php-server-sdk/commit/232880881e5895815d3ddad994e1fc66e8fa1d7b)), closes [#234](https://github.com/zigzagdev/php-server-sdk/issues/234)
+* expose environmentId on EvaluationSeriesContext ([#242](https://github.com/zigzagdev/php-server-sdk/issues/242)) ([5fcbce4](https://github.com/zigzagdev/php-server-sdk/commit/5fcbce42d4d100a4b81193a99d755ffd6bcb618d))
+* Expose exceptions on evaluation reasons ([#290](https://github.com/zigzagdev/php-server-sdk/issues/290)) ([e36a6fd](https://github.com/zigzagdev/php-server-sdk/commit/e36a6fd22d1dad3dfe3444657e9a9ea2278b424c))
+* Include instance ID header across API requests ([#221](https://github.com/zigzagdev/php-server-sdk/issues/221)) ([4f87f4c](https://github.com/zigzagdev/php-server-sdk/commit/4f87f4cd37bdf93b61f8c9270d3d5821decf8b1b))
+* Inline context for migration events ([#215](https://github.com/zigzagdev/php-server-sdk/issues/215)) ([99e9593](https://github.com/zigzagdev/php-server-sdk/commit/99e9593f48662ccca56fed046ff7603ef99dacc9))
+* Redact anonymous attributes within feature events ([#193](https://github.com/zigzagdev/php-server-sdk/issues/193)) ([cdad89a](https://github.com/zigzagdev/php-server-sdk/commit/cdad89a38c9dbe16ae70ae2d260eab0471ec64f7))
+* Request and decode gzip-compressed polling responses ([#297](https://github.com/zigzagdev/php-server-sdk/issues/297)) ([a71080c](https://github.com/zigzagdev/php-server-sdk/commit/a71080c825ba2bd602705bd24d77015f74aa29c3))
+* Require PHP 8.2 or later ([#273](https://github.com/zigzagdev/php-server-sdk/issues/273)) ([750354d](https://github.com/zigzagdev/php-server-sdk/commit/750354dbd12cebe3f8f183188d9a4dcb235b8f2d))
+* Update to event schema v4 ([#192](https://github.com/zigzagdev/php-server-sdk/issues/192)) ([475727f](https://github.com/zigzagdev/php-server-sdk/commit/475727f634abeecbad9cf678618b95909c341af4))
+
+
+### Bug Fixes
+
+* Add missing name attribute ([207a9d9](https://github.com/zigzagdev/php-server-sdk/commit/207a9d9b1fc161e6996b8547392a4e25a668db8f))
+* **build:** Leverage .gitattributes to reduce package size ([#186](https://github.com/zigzagdev/php-server-sdk/issues/186)) ([b8cb035](https://github.com/zigzagdev/php-server-sdk/commit/b8cb03582b63cead74e45b50fa498380fb79cdd3))
+* Case mismatch in method call ([5567c1c](https://github.com/zigzagdev/php-server-sdk/commit/5567c1c088c9bed9bd6d4ed4f2626e3a170ce6ac))
+* Cast X-LaunchDarkly-Event-Schema header to string ([#247](https://github.com/zigzagdev/php-server-sdk/issues/247)) ([affb882](https://github.com/zigzagdev/php-server-sdk/commit/affb882f23a57fdb1ed44df2b5e0c20cf74c1d7b))
+* Check the deleted marker before decoding items from a persistent store ([#266](https://github.com/zigzagdev/php-server-sdk/issues/266)) ([a40614b](https://github.com/zigzagdev/php-server-sdk/commit/a40614beae519ef2e225b985e30bab19275b3a35))
+* Declare a single class per file ([9e9673d](https://github.com/zigzagdev/php-server-sdk/commit/9e9673d756a7d171e09a9480821763a6fb725404))
+* Drop context attributes that are not JSON types from analytics events ([#311](https://github.com/zigzagdev/php-server-sdk/issues/311)) ([3e9104b](https://github.com/zigzagdev/php-server-sdk/commit/3e9104b9428c4eec2bfa8dcccd3cc2ada81c1114))
+* Drop track events with a NaN or infinite metric value ([#315](https://github.com/zigzagdev/php-server-sdk/issues/315)) ([4102c66](https://github.com/zigzagdev/php-server-sdk/commit/4102c66dae0e92fe63875bfa4d267ef30302bdbe))
+* Escape attribute names that look like references in redactedAttributes ([#309](https://github.com/zigzagdev/php-server-sdk/issues/309)) ([d59cb4b](https://github.com/zigzagdev/php-server-sdk/commit/d59cb4b4c1780b524b665e1b36c3658d05e399bd))
+* Evaluate before and after clauses on timestamps with up to nine fractional digits ([#308](https://github.com/zigzagdev/php-server-sdk/issues/308)) ([a174822](https://github.com/zigzagdev/php-server-sdk/commit/a1748223add49dff5def9d59bdd8ad0f7d3072ec))
+* Fix loose key and value comparisons and big segment rule fall-through ([#286](https://github.com/zigzagdev/php-server-sdk/issues/286)) ([4eb7394](https://github.com/zigzagdev/php-server-sdk/commit/4eb7394c491c43e302eb038da1b5475afa0e848a))
+* Handle all exceptions within Guzzle feature requester ([#226](https://github.com/zigzagdev/php-server-sdk/issues/226)) ([361f1fe](https://github.com/zigzagdev/php-server-sdk/commit/361f1fef47182203e3ead1e19aa13b067cc90955)), closes [#225](https://github.com/zigzagdev/php-server-sdk/issues/225)
+* Honor `timeout` configuration for CurlEventPublisher ([#216](https://github.com/zigzagdev/php-server-sdk/issues/216)) ([1c969be](https://github.com/zigzagdev/php-server-sdk/commit/1c969be38e01e80dc29e202b1a46373dfeb35196))
+* Improve escaping for curl event publisher ([#230](https://github.com/zigzagdev/php-server-sdk/issues/230)) ([bff2a4a](https://github.com/zigzagdev/php-server-sdk/commit/bff2a4af6bc475cee23b850f9234ebe5e35cc861))
+* Include the big segments status on evaluation reasons for failed evaluations ([#292](https://github.com/zigzagdev/php-server-sdk/issues/292)) ([2f2b1fe](https://github.com/zigzagdev/php-server-sdk/commit/2f2b1feae14665936576b50b58736fb6e1732dc8))
+* Include the HTTP status in exceptions on evaluation reasons ([#291](https://github.com/zigzagdev/php-server-sdk/issues/291)) ([52d3303](https://github.com/zigzagdev/php-server-sdk/commit/52d33035190574bae61273643cbe94488fe69c5b))
+* Install, do not update dependencies on PHP 5.5 ([edb0649](https://github.com/zigzagdev/php-server-sdk/commit/edb06497ff34b9307c47fc27dc83765647c9b210))
+* Keep packages sorted ([b2d02ea](https://github.com/zigzagdev/php-server-sdk/commit/b2d02ea05326de5993bd2a495ef416c0d0fe5363))
+* Make TestData valueForAll return its value when targeting is off ([#288](https://github.com/zigzagdev/php-server-sdk/issues/288)) ([b8a9522](https://github.com/zigzagdev/php-server-sdk/commit/b8a9522d4b6ef02c62692f9c9b9b2dcb79078c25))
+* Move argument to method call ([a879def](https://github.com/zigzagdev/php-server-sdk/commit/a879defe10e55fb684424d4d641e0b7029bd074f))
+* php 8.4 deprecation for implicitly nullable parameters ([#219](https://github.com/zigzagdev/php-server-sdk/issues/219)) ([1143a16](https://github.com/zigzagdev/php-server-sdk/commit/1143a16bbc537c7cc076e8e7022be1cb81b4087c))
+* Prevent allFlagsState from throwing when retrieving flags fails ([#294](https://github.com/zigzagdev/php-server-sdk/issues/294)) ([2b65bf2](https://github.com/zigzagdev/php-server-sdk/commit/2b65bf2a661512f2482e01e1dcf79e0af4cde953))
+* Prevent flags and segments with omitted or null optional properties from failing to load ([#300](https://github.com/zigzagdev/php-server-sdk/issues/300)) ([0b5d7fd](https://github.com/zigzagdev/php-server-sdk/commit/0b5d7fdf74f5d4b672d16ce1e62a6d1ad9669e1d))
+* Prevent PHP 8.5 deprecation warnings when attaching Big Segments status listeners ([#316](https://github.com/zigzagdev/php-server-sdk/issues/316)) ([135907a](https://github.com/zigzagdev/php-server-sdk/commit/135907af6c58c1acc0d0af24e5687facd14f3f44))
+* Prevent special characters in the events URI or temp file path from ([fa5b955](https://github.com/zigzagdev/php-server-sdk/commit/fa5b955546edc70de2b5a4d848030b67d8f7a20e))
+* Redact anonymous context attributes in migration op and custom events ([#262](https://github.com/zigzagdev/php-server-sdk/issues/262)) ([19ce6c4](https://github.com/zigzagdev/php-server-sdk/commit/19ce6c4339208bcef1f7147df3db52d64428d6cf))
+* Redact nested private attributes in associative arrays that have ([1c5dba7](https://github.com/zigzagdev/php-server-sdk/commit/1c5dba7e1e2bbcc40f871d8ebee8e2efa05db21f))
+* Redact nested private attributes when attribute values are `stdClass` objects ([#306](https://github.com/zigzagdev/php-server-sdk/issues/306)) ([1c5dba7](https://github.com/zigzagdev/php-server-sdk/commit/1c5dba7e1e2bbcc40f871d8ebee8e2efa05db21f))
+* Reinstall dependencies on PHP 5.5.38 ([7185136](https://github.com/zigzagdev/php-server-sdk/commit/71851368568ad43fa25864603d7cac0b70a5c000))
+* Remove noisy log message about missing guzzle cache middleware ([#196](https://github.com/zigzagdev/php-server-sdk/issues/196)) ([e850026](https://github.com/zigzagdev/php-server-sdk/commit/e85002653dadc95e36fd828301bdb8ffa31532e3))
+* Replace deprecated utf8_encode usage ([#201](https://github.com/zigzagdev/php-server-sdk/issues/201)) ([2c05c8d](https://github.com/zigzagdev/php-server-sdk/commit/2c05c8d909d57e2855cde9dde2588b4ee53ca828)), closes [#199](https://github.com/zigzagdev/php-server-sdk/issues/199)
+* Risky tests ([ae70ae7](https://github.com/zigzagdev/php-server-sdk/commit/ae70ae7ac325453f494b15e408f4daad765769a0))
+* Run 'composer cs' ([fa02eff](https://github.com/zigzagdev/php-server-sdk/commit/fa02eff5585c2a9694f0b75708ea781960ddcac9))
+* Use actual namespace for autoload-dev ([7db971a](https://github.com/zigzagdev/php-server-sdk/commit/7db971af06674ad6f7c02a8bbe0eeab429557fc3))
+
 ## [6.13.2](https://github.com/launchdarkly/php-server-sdk/compare/6.13.1...6.13.2) (2026-11-30)
 
 
